@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarav & Diya — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#14100d;color:#f1e7cf;font-family:'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+.gold{color:#c9a86a}h2{font-family:Cinzel,serif;letter-spacing:.14em;font-size:clamp(21px,5vw,32px);margin-bottom:12px}
+section{padding:68px 20px;max-width:760px;margin:auto}.script{font-family:'Great Vibes',cursive;font-size:clamp(46px,11vw,78px);color:#e6cd8d;line-height:1.15}
+p{font-size:19px;line-height:1.55;color:#eadfc2}.btn{display:inline-block;margin:14px 6px 0;padding:13px 28px;border-radius:999px;background:#c9a86a;color:#14100d;font-family:Cinzel,serif;letter-spacing:.12em;font-size:13px;cursor:pointer;text-decoration:none;border:1px solid #c9a86a}.btn.ghost{background:transparent;color:#e6cd8d}
+/* DOORS — from InvitationPage: "tap to open the doors" */
+#doors{position:fixed;inset:0;z-index:60;display:flex}
+.door{flex:1;transition:transform 1.6s cubic-bezier(.7,0,.2,1);background-size:cover;background-position:center}
+.door.l{background-image:linear-gradient(#14100d88,#14100d88),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&h=1080&fit=crop&q=80')}
+.door.r{background-image:linear-gradient(#14100d88,#14100d88),url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1920&h=1080&fit=crop&q=80')}
+#doors.open .l{transform:translateX(-102%)}#doors.open .r{transform:translateX(102%)}
+#gateTxt{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;transition:opacity .5s}
+#doors.open+#gateTxt{opacity:0;pointer-events:none}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid #c9a86a;background:#241b12;color:#e6cd8d;font-size:20px;cursor:pointer}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:20px}.cd div{background:#ffffff0d;border:1px solid #c9a86a44;border-radius:12px;padding:12px 0;width:72px}.cd b{font-size:25px;display:block;color:#e6cd8d;font-family:Cinzel,serif}.cd span{font-size:11px;letter-spacing:.2em}
+#scratchWrap{position:relative;width:min(420px,90vw);height:150px;margin:18px auto;border-radius:14px;overflow:hidden;border:1px solid #c9a86a}
+#reveal{position:absolute;inset:0;background:#241b12;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#scratch{position:absolute;inset:0;touch-action:none}
+.slide{height:300px;border-radius:16px;background-size:cover;background-position:center;display:none}.slide.on{display:block}
+.event,.menu{background:#ffffff0a;border:1px solid #c9a86a33;border-radius:14px;padding:20px;margin:12px 0}.event h3,.menu h3{font-family:Cinzel,serif;color:#e6cd8d;letter-spacing:.1em}
+form{max-width:440px;margin:auto;display:grid;gap:10px}input,select,textarea{padding:13px;border-radius:10px;border:1px solid #c9a86a55;background:#ffffff0d;color:#f1e7cf;font-family:inherit;font-size:17px}option{color:#000}
+.stars{font-size:34px;cursor:pointer;color:#6b5c3a}.stars b.on{color:#e6cd8d}
+footer{padding:34px 20px;color:#bfae8a;font-size:15px}.tag{position:fixed;bottom:10px;left:10px;z-index:40;background:#c9a86a;color:#14100d;font-size:11px;padding:4px 10px;border-radius:999px;font-family:Cinzel,serif;letter-spacing:.15em}
+</style></head><body>
+<div id="doors"><div class="door l"></div><div class="door r"></div></div>
+<div id="gateTxt"><p class="gold" style="letter-spacing:.3em">YOU'RE INVITED</p><p>Wedding Invitation</p><div class="script">Aarav &amp; Diya</div><p id="guestLine">Specially Invited</p><button class="btn" onclick="openInv()">Tap to open the doors</button></div>
+<button id="musicBtn" onclick="toggleMusic()" title="Music">♪</button>
+
+<section><p class="gold" style="letter-spacing:.25em">THE WEDDING CELEBRATION OF</p>
+<p style="margin-top:10px">Together with their families</p>
+<div class="script">Aarav Sharma</div><p>son of Mr. Rajesh &amp; Mrs. Meena Sharma</p>
+<p>&amp;</p><div class="script">Diya Patel</div><p>daughter of Mr. Suresh &amp; Mrs. Kavita Patel</p>
+<p style="margin-top:14px">Request the honour of your presence<br><b class="gold">Sunday, 14 February 2027 · 7:00 PM</b><br>The Royal Lawns, Banjara Hills, Hyderabad</p>
+<p style="margin-top:12px"><i>“Our forever begins — you're warmly invited to celebrate our special day.”</i></p></section>
+
+<section><h2>SCRATCH TO REVEAL</h2><div id="scratchWrap"><div id="reveal"><p class="gold">YOU'RE INVITED!</p><div class="script" style="font-size:42px">14 · 02 · 2027</div></div><canvas id="scratch"></canvas></div>
+<div class="cd"><div><b id="d">–</b><span>DAYS</span></div><div><b id="h">–</b><span>HRS</span></div><div><b id="m">–</b><span>MIN</span></div><div><b id="s">–</b><span>SEC</span></div></div></section>
+
+<section><h2>OUR MOMENTS</h2><div id="show">
+<div class="slide on" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&h=1080&fit=crop&q=80')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1920&h=1080&fit=crop&q=80')"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1920&h=1080&fit=crop&q=80')"></div></div></section>
+
+<section><h2>DAY PROGRAM</h2>
+<div class="event"><h3>MEHNDI</h3><p>12 Feb 2027 · 4:00 PM · Patel Residence, Jubilee Hills</p></div>
+<div class="event"><h3>HALDI</h3><p>13 Feb 2027 · 9:00 AM · Patel Residence, Jubilee Hills</p></div>
+<div class="event"><h3>WEDDING CEREMONY</h3><p>14 Feb 2027 · 7:00 PM · The Royal Lawns, Banjara Hills</p></div>
+<div class="event"><h3>RECEPTION</h3><p>15 Feb 2027 · 7:00 PM · The Royal Lawns, Banjara Hills</p></div></section>
+
+<section><h2>EVENT VENUE</h2><div class="event"><h3>THE ROYAL LAWNS</h3><p>Banjara Hills, Hyderabad, Telangana</p>
+<a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Banjara+Hills+Hyderabad">Get Directions</a></div>
+<h2 style="margin-top:44px">FOOD</h2>
+<div class="menu"><h3>VEG MENU</h3><p>Paneer Tikka · Dal Makhani · Veg Biryani · Assorted Breads · Gulab Jamun</p></div>
+<div class="menu"><h3>NON-VEG MENU</h3><p>Chicken Tikka · Mutton Rogan Josh · Chicken Biryani · Assorted Breads · Kulfi</p></div></section>
+
+<section><h2>RSVP</h2><form onsubmit="return rsvp(event)"><input id="rn" placeholder="Your name" required>
+<select id="ra"><option>Joyfully Accepts</option><option>Regretfully Declines</option></select>
+<select id="rc"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
+<select id="rf"><option>Veg</option><option>Non-Veg</option><option>No Preference</option></select>
+<textarea id="rm" rows="3" placeholder="Message for the couple (under 1000 characters)" maxlength="1000"></textarea>
+<button class="btn">Send RSVP</button><p id="rok"></p></form></section>
+
+<section><h2>SHARE YOUR FEEDBACK</h2><p>How was your invitation?</p>
+<div class="stars" id="stars"><b data-v="1">★</b><b data-v="2">★</b><b data-v="3">★</b><b data-v="4">★</b><b data-v="5">★</b></div>
+<button class="btn ghost" onclick="fb()">Submit Feedback</button><p id="fok"></p></section>
+
+<footer>Powered by our own code — built from Zareqia's InvitationPage system (royal-elegance)<br>#AaravWedsDiya</footer><div class="tag">SAMPLE</div>
+<script>
+const to=new URLSearchParams(location.search).get('to');if(to)guestLine.textContent='Specially Invited — Dear '+to;
+function openInv(){doors.classList.add('open');setTimeout(()=>{doors.style.display='none';gateTxt.style.display='none'},1700)}
+const T=new Date('2027-02-14T19:00:00+05:30').getTime();
+setInterval(()=>{let x=Math.max(0,T-Date.now())/1000;d.textContent=Math.floor(x/86400);h.textContent=Math.floor(x/3600)%24;m.textContent=Math.floor(x/60)%60;s.textContent=Math.floor(x)%60},1000);
+const c=document.getElementById('scratch'),x=c.getContext('2d');function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;const g=x.createLinearGradient(0,0,c.width,0);g.addColorStop(0,'#a8843c');g.addColorStop(.5,'#e6cd8d');g.addColorStop(1,'#a8843c');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.fillStyle='#14100d';x.font='700 15px Cinzel';x.textAlign='center';x.fillText('SCRATCH TO REVEAL',c.width/2,c.height/2)}size();
+let down=false;function scr(e){if(!down)return;const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p.clientX-r.left,p.clientY-r.top,24,0,7);x.fill()}
+c.addEventListener('pointerdown',e=>{down=true;scr(e)});c.addEventListener('pointermove',scr);addEventListener('pointerup',()=>down=false);c.addEventListener('touchmove',scr,{passive:true});
+let i=0;const sl=document.querySelectorAll('.slide');setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},3500);
+// music toggle — generated soft tone loop (their page: musicTrack / customMusicUrl)
+let ac=null,on=false;function toggleMusic(){if(on){ac.close();ac=null;on=false;musicBtn.style.opacity=.6;return}ac=new(window.AudioContext||window.webkitAudioContext)();on=true;musicBtn.style.opacity=1;(function loop(n){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[523,659,784,659][n%4];o.type='sine';g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.4);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.5);setTimeout(()=>loop(n+1),900)})(0)}
+function rsvp(e){e.preventDefault();const a=JSON.parse(localStorage.getItem('rsvps')||'[]');a.push({name:rn.value,attending:ra.value,count:rc.value,food:rf.value,msg:rm.value});localStorage.setItem('rsvps',JSON.stringify(a));rok.textContent='Thank you, '+rn.value+' — RSVP saved.';return false}
+let rating=0;stars.addEventListener('click',e=>{rating=+e.target.dataset.v||0;document.querySelectorAll('#stars b').forEach(b=>b.classList.toggle('on',+b.dataset.v<=rating))});
+function fb(){fok.textContent=rating?('Thank you for your feedback! ('+rating+'★)'):'Please select a star rating'}
+</script></body></html>
